@@ -136,7 +136,8 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 
-<script>
+<div id="produtos-admin" style="padding:20px;max-width:900px;margin:auto"></div>
+  <script>
 fetch('produtos.json')
   .then(r => r.json())
   .then(produtos => {
