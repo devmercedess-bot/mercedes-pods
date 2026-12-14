@@ -156,6 +156,7 @@ if(localStorage.getItem('maior18') !== 'sim'){ document.body.style.overflow = 'h
 window.entrarSite = function(){
   localStorage.setItem('maior18','sim');
   document.getElementById('trava18').style.display = 'none';
+  document.getElementById('musica').play();
   document.body.style.overflow = 'auto';
   document.documentElement.style.overflow = 'auto';
   document.body.style.position = '';
