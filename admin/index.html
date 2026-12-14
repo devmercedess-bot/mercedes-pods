@@ -1,8 +1,77 @@
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Admin Mercedes Pods</title></head>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Mercedes Pods</title>
+<style>
+body{background:#0f0f0f;color:#fff;font-family:Arial;padding:20px;max-width:600px;margin:auto}
+input,textarea{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff}
+button{width:100%;padding:12px;background:#25D366;border:0;border-radius:10px;font-weight:800;font-size:16px;margin-top:10px}
+.card{background:#1a1a1a;padding:12px;border-radius:12px;margin:10px 0}
+.del{background:#ff3b30}
+.small{font-size:12px;opacity:.7}
+img{width:100%;border-radius:10px;max-height:200px;object-fit:cover}
+</style>
+</head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<h2>🔐 Admin Mercedes</h2>
+<div id="login">
+<input type="password" id="senha" placeholder="Senha do admin">
+<button onclick="entrar()">Entrar</button>
+<p class="small">Senha: a que você definiu</p>
+</div>
+<div id="painel" style="display:none">
+<p class="small">Token do GitHub (só 1ª vez, fica salvo no seu celular):</p>
+<input type="password" id="token" placeholder="Cole seu token ghp_...">
+<button onclick="carregar()">Carregar Produtos</button>
+<div id="lista"></div>
+<button onclick="addProduto()">+ Adicionar Produto</button>
+<button onclick="salvar()">💾 SALVAR NO SITE</button>
+<p id="status"></p>
+</div>
+<script>
+const SENHA="Mercedes7755";
+const REPO="devmercedess-bot/mercedes-pods";
+let produtos=[]; let sha="";
+function entrar(){
+  if(document.getElementById('senha').value===SENHA){
+    document.getElementById('login').style.display='none';
+    document.getElementById('painel').style.display='block';
+    document.getElementById('token').value=localStorage.getItem('gh_token')||'';
+  } else alert('Senha errada!');
+}
+async function carregar(){
+  const token=document.getElementById('token').value.trim();
+  localStorage.setItem('gh_token',token);
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/produtos.json`,{headers:{Authorization:'Bearer '+token}});
+  const j=await r.json(); sha=j.sha;
+  produtos=JSON.parse(atob(j.content.replace(/\n/g,'')));
+  render();
+}
+function render(){
+  document.getElementById('lista').innerHTML=produtos.map((p,i)=>`
+  <div class="card">
+    ${p.foto?`<img src="${p.foto}">`:''}
+    <input value="${p.nome||''}" placeholder="Nome do pod" oninput="produtos[${i}].nome=this.value">
+    <input value="${p.preco||''}" placeholder="Preço ex: 89,90" oninput="produtos[${i}].preco=this.value">
+    <input value="${p.foto||''}" placeholder="Link da foto ou nome ex: banner.jpg" oninput="produtos[${i}].foto=this.value">
+    <input value="${p.desc||''}" placeholder="Descrição" oninput="produtos[${i}].desc=this.value">
+    <button class="del" onclick="produtos.splice(${i},1);render()">Excluir</button>
+  </div>`).join('');
+}
+function addProduto(){ produtos.push({nome:'Novo Pod',preco:'89,90',foto:'',desc:''}); render(); }
+async function salvar(){
+  const token=localStorage.getItem('gh_token');
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(produtos,null,2))));
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/produtos.json`,{
+    method:'PUT',
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    body:JSON.stringify({message:'atualizou produtos',content,sha})
+  });
+  if(r.ok){ document.getElementById('status').innerText='✅ Salvo! Espera 1 min e o site atualiza!'; }
+  else { document.getElementById('status').innerText='❌ Erro! Confere o token!'; }
+}
+</script>
 </body>
 </html>
-
