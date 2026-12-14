@@ -157,7 +157,7 @@ document.body.style.position = '';}
 <!-- FIM DA TRAVA -->
 <!-- DESTRAVA CERTO -->
 <script>
-if(localStorage.getItem('maior18') !== 'sim'){ document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; }
+if(localStorage.getItem('maior18') == 'sim'){ document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; }
 window.entrarSite = function(){
   localStorage.setItem('maior18','sim');
   document.getElementById('trava18').style.display = 'none';
