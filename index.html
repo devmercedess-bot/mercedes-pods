@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercedes Pods - Suzano | Atendimento 24h</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial;background:#0f0f0f;color:#222;text-align:center;margin:0}
+header{background:#000;color:#fff;padding:28px 15px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:32px;letter-spacing:1px}
+header p{margin:5px 0;color:#ccc}
+.insta{display:inline-block;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;padding:10px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
+.barra{background:#25D366;color:#fff;padding:11px;font-weight:bold;font-size:14px}
+.card{background:#fff;margin:15px;padding:22px;border-radius:16px;text-align:left}
+.card h2{margin:0 0 8px 0;text-align:center}
+.produtos{display:flex;flex-wrap:wrap;justify-content:center;padding:5px}
+.produto{background:#fff;width:100%;max-width:320px;margin:10px;padding:14px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.15);position:relative}
+.produto img{width:100%;border-radius:12px}
+.badge{position:absolute;top:12px;left:12px;background:#ffcc00;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+button{background:#25D366;color:#fff;border:none;padding:13px;border-radius:10px;cursor:pointer;font-size:16px;width:100%;font-weight:bold}
+.passo{background:#f7f7f7;padding:12px;border-radius:12px;margin:8px 0;text-align:left}
+footer{background:#000;color:#fff;padding:25px 15px;font-size:14px;line-height:1.7}
+footer a{color:#25D366;text-decoration:none}
+.whats{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 4px 15px rgba(0,0,0,.4);z-index:99}
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script></head>
+<body>
+<!-- TRAVA DE 18+ -->
+<div id="trava18" style="position:fixed; top:0; left:0; width:100%; height:100%; background-image: url('banner.jpg'); background-size: cover; background-position: center; color:#fff; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:Arial;">
+  <h1 style="font-size:32px;">Você tem 18 anos ou mais?</h1>
+  <p>Este site contém produtos para maiores de 18 anos.</p>
+  <div style="display:flex; gap:15px; margin-top:20px;">
+    <button onclick="entrarSite()" style="padding:15px 40px; font-size:18px; background:#25D366; color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">SIM, TENHO 18+</button>
+    <button onclick="sairSite()" style="padding:15px 40px; font-size:18px; background:#ff0000; color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">NÃO</button>
+  </div>
+</div>
+
+<script>
+function entrarSite(){
+  localStorage.setItem('maior18','sim');
+  document.getElementById('trava18').style.display='none';
+}
+function sairSite(){
+alert('Entrada não autorizada');
+}
+  if(localStorage.getItem('maior18')=='sim'){
+document.getElementById('trava18').style.display='none';
+}
+</script>
+<!-- FIM DA TRAVA -->
+<header>
+<h1>MERCEDES PODS</h1>
+<p>Os melhores Pods de Suzano</p>
+<a class="insta" href="https://instagram.com/mercedess.pods" target="_blank">📸 @mercedess.pods</a>
+</header>
+
+<img src="banner.jpg" style="width:100%;max-height:380px;object-fit:cover;display:block"><div style="background:#000;color:#fff;padding:8px;font-size:13px">PROIBIDO PARA MENORES DE 18 ANOS</div><div class="barra">🟢 ATENDIMENTO 24H &nbsp;|&nbsp; 🚀 ENTREGA EM TODA SUZANO &nbsp;|&nbsp; 🔒 COMPRA SEGURA</div>
+
+<div class="card" style="text-align:center">
+<h2>👋 Bem-vindo à Mercedes Pods!</h2>
+<p>Obrigado por visitar nossa loja! Escolha sua essência favorita e peça direto no WhatsApp. Atendimento rápido, 24h, em toda Suzano.</p>
+<p>✅ Loja Verificada &nbsp;•&nbsp; 🔒 Sem Cadastro &nbsp;•&nbsp; ⚡ Resposta em Minutos</p>
+</div>
+
+<div class="card">
+<h2>🛒 Como pedir</h2>
+<div class="passo"><b>1.</b> Escolha sua essência abaixo</div>
+<div class="passo"><b>2.</b> Clique em Comprar no WhatsApp</div>
+<div class="passo"><b>3.</b> Manda seu bairro e a gente entrega em toda Suzano</div>
+</div>
+
+<div class="produtos">
+<div class="produto"><span class="badge">🔥 MAIS VENDIDO</span><img src="https://via.placeholder.com/300x300/ff6b9d/ffffff?text=Morango"><h3>Essência Morango</h3><p>R$ 29,90</p><a href="https://wa.me/5511965964558?text=Quero%20comprar%20a%20Essencia%20Morango"><button>Comprar no WhatsApp</button></a></div>
+<div class="produto"><img src="https://via.placeholder.com/300x300/00c9a7/ffffff?text=Menta"><h3>Essência Menta</h3><p>R$ 29,90</p><a href="https://wa.me/5511965964558?text=Quero%20comprar%20a%20Essencia%20Menta"><button>Comprar no WhatsApp</button></a></div>
+<div class="produto"><img src="https://via.placeholder.com/300x300/8e44ad/ffffff?text=Uva"><h3>Essência Uva</h3><p>R$ 34,90</p><a href="https://wa.me/5511965964558?text=Quero%20comprar%20a%20Essencia%20Uva"><button>Comprar no WhatsApp</button></a></div>
+</div>
+
+<div class="card">
+<h2>❓ Dúvidas Frequentes</h2>
+<p><b>Vocês entregam onde?</b><br>Em toda Suzano, 24h por dia.</p>
+<p><b>Como eu pago?</b><br>Pix ou dinheiro na entrega. A gente confirma no WhatsApp.</p>
+<p><b>Preciso fazer cadastro?</b><br>Não. É só clicar em comprar e falar no WhatsApp.</p>
+<p><b>E se vier errado?</b><br>Chama em até 24h com foto que a gente resolve na hora.</p>
+</div>
+
+<div class="card" style="text-align:center">
+<h2>⭐ O que nossos clientes dizem</h2>
+<p>“Chegou rapidinho, atendimento top!” - Cliente de Suzano</p>
+<p>“Pedi de madrugada e entregaram. Recomendo!” - Cliente de Suzano</p>
+</div>
+
+<footer>
+<b>MERCEDES PODS - SUZANO / SP</b><br>
+📱 WhatsApp: (11) 96596-4558<br>
+📸 Instagram: <a href="https://instagram.com/mercedess.pods">@mercedess.pods</a><br>
+🕐 Atendimento 24h | 🚀 Entrega em toda Suzano<br>
+🔒 Seus dados são usados só para entregar seu pedido - LGPD<br><br>
+© 2026 Mercedes Pods. Todos os direitos reservados.
+</footer>
+
+<a class="whats" href="https://wa.me/5511965964558?text=Oi%20Mercedes%20Pods!%20Quero%20pedir">💬</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var trava = document.getElementById('trava18');
+  var botoes = document.querySelectorAll('#trava18 button, #trava18 a');
+  var btnSim = null, btnNao = null;
+  botoes.forEach(function(b){
+    var txt = (b.textContent||'').toUpperCase();
+    if(txt.includes('SIM')) btnSim = b;
+    if(txt.trim() === 'NÃO' || txt.trim() === 'NAO') btnNao = b;
+  });
+  if(btnSim){
+    btnSim.style.cssText = 'background:linear-gradient(135deg,#00e5a8,#00c853) !important; color:#fff !important; font-weight:900 !important; font-size:17px !important; padding:16px 22px !important; border:none !important; border-radius:16px !important; min-width:140px !important; cursor:pointer !important;';
+    btnSim.onclick = function(e){ e.preventDefault(); if(trava) trava.style.display='none'; localStorage.setItem('maior18','sim'); };
+  }
+  if(btnNao){
+    btnNao.style.cssText = 'background:linear-gradient(135deg,#ff5252,#d32f2f) !important; color:#fff !important; font-weight:900 !important; font-size:17px !important; padding:16px 22px !important; border:none !important; border-radius:16px !important; min-width:140px !important; cursor:pointer !important;';
+    btnNao.onclick = function(e){
+      e.preventDefault();
+      var msg = document.getElementById('msg-menor');
+      if(!msg){
+        msg = document.createElement('div');
+        msg.id = 'msg-menor';
+        msg.textContent = '⛔ Você precisa ter 18 anos ou mais para acessar a Mercedes Pods.';
+        msg.style.cssText = 'background:#ff5252;color:#fff;font-weight:800;padding:14px 16px;border-radius:12px;margin-top:16px;text-align:center;';
+        trava.appendChild(msg);
+      }
+      msg.style.display = 'block';
+    };
+  }
+});
+</script>
+
+</body>
+</html>

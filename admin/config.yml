@@ -1,0 +1,16 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: "images"
+public_folder: "/images"
+collections:
+    - name: "produtos"
+    label: "Produtos"
+    folder: "produtos"
+    create: true
+    fields:
+            - {label: "Nome", name: "title", widget: "string"}
+            - {label: "Sabor", name: "sabor", widget: "string"}
+            - {label: "Preço", name: "preco", widget: "number"}
+            - {label: "Foto", name: "foto", widget: "image"}
+
