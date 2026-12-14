@@ -28,7 +28,24 @@ footer a{color:#25D366;text-decoration:none}
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script></head>
 
   <body>
-
+<!-- LOJA ABERTA / FECHADA -->
+<div id="statusLoja" style="background:#111;color:white;text-align:center;padding:10px;font-size:14px;font-weight:bold;position:sticky;top:0;z-index:9991"></div>
+<script>
+function atualizarStatus(){
+  let agora = new Date();
+  let hora = agora.getHours();
+  let el = document.getElementById('statusLoja');
+  if(hora >= 10 && hora < 22){
+    el.innerHTML = '🟢 ABERTO AGORA • Fecha às 22h • Entrega rápida em Suzano';
+    el.style.background = '#0a3d1a';
+  } else {
+    el.innerHTML = '🔴 FECHADO AGORA • Abre às 10h • Deixa seu pedido no WhatsApp!';
+    el.style.background = '#3d0a0a';
+  }
+}
+atualizarStatus();
+</script>
+<!-- FIM STATUS LOJA -->
     <!-- BUSCA DE SABOR -->
 <div style="position:sticky;top:0;z-index:9990;background:#000;padding:12px;text-align:center">
 <input id="buscaSabor" oninput="filtrarSabor()" placeholder="🔍 Buscar sabor... ex: morango, menta, uva" style="width:95%;max-width:400px;padding:13px 15px;border-radius:30px;border:1px solid #a855f7;background:#111;color:white;font-size:15px;outline:none">
