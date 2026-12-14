@@ -29,23 +29,25 @@ footer a{color:#25D366;text-decoration:none}
 
   <body>
 
-    <!-- MÚSICA 300 NO 7 -->
-<div id="playerMusica" style="position:fixed;bottom:20px;left:20px;z-index:9998">
-<button onclick="tocarMusica()" id="btnMusica300" style="background:#111;border:1px solid #a855f7;color:white;padding:10px 14px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer">🔊 300 no 7</button>
+   <!-- MÚSICA CALMA RESPIRA -->
+<div style="position:fixed;bottom:20px;left:20px;z-index:9998;text-align:center">
+<button onclick="tocarMusica()" id="btnMusica300" style="background:#111;border:1px solid #a855f7;color:white;padding:10px 14px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer;display:block;margin-bottom:5px">🎵 Calma Respira</button>
+<div id="youtubeMusica" style="width:200px;height:120px;border-radius:10px;overflow:hidden;display:none"></div>
 </div>
-<div id="youtubeMusica" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden"></div>
 <script>
 let musicaTocando = false;
 function tocarMusica(){
   let d = document.getElementById('youtubeMusica');
   let b = document.getElementById('btnMusica300');
   if(!musicaTocando){
-    d.innerHTML = '<iframe width="1" height="1" src="https://www.youtube.com/embed/pTiF2kM9IMU?autoplay=1&loop=1&playlist=pTiF2kM9IMU" frameborder="0" allow="autoplay"></iframe>';
+    d.style.display = 'block';
+    d.innerHTML = '<iframe width="200" height="120" src="https://www.youtube.com/embed/flatCpnh7Cs?autoplay=1&loop=1&playlist=flatCpnh7Cs" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
     b.innerText = '🔇 Parar música';
     musicaTocando = true;
   } else {
+    d.style.display = 'none';
     d.innerHTML = '';
-    b.innerText = '🔊 300 no 7';
+    b.innerText = '🎵 Calma Respira';
     musicaTocando = false;
   }
 }
