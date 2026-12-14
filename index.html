@@ -28,6 +28,31 @@ footer a{color:#25D366;text-decoration:none}
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script></head>
 
   <body>
+
+    <!-- BUSCA DE SABOR -->
+<div style="position:sticky;top:0;z-index:9990;background:#000;padding:12px;text-align:center">
+<input id="buscaSabor" oninput="filtrarSabor()" placeholder="🔍 Buscar sabor... ex: morango, menta, uva" style="width:95%;max-width:400px;padding:13px 15px;border-radius:30px;border:1px solid #a855f7;background:#111;color:white;font-size:15px;outline:none">
+</div>
+<script>
+function filtrarSabor(){
+  let termo = document.getElementById('buscaSabor').value.toLowerCase();
+  let cards = document.querySelectorAll('.produto, .product, .card, [class*="prod"]');
+  if(cards.length == 0){
+    cards = document.querySelectorAll('div');
+  }
+  cards.forEach(function(c){
+    if(c.querySelector('h3') || c.querySelector('h2') || c.innerText.includes('R$')){
+      let texto = c.innerText.toLowerCase();
+      if(texto.includes(termo) || termo == ''){
+        c.style.display = '';
+      } else {
+        c.style.display = 'none';
+      }
+    }
+  });
+}
+</script>
+<!-- FIM BUSCA DE SABOR -->
 <!-- BOTÃO COMPRAR PISCANDO -->
 <style>
 a[href*="wa.me"] button {
