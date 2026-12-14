@@ -138,14 +138,12 @@ function tocarMusica(){
 function entrarSite(){
   localStorage.setItem('maior18','sim');
   document.getElementById('trava18').style.display='none';
-  var m = document.getElementById('musica');
-  if(m){
-    m.muted = false;
-    m.volume = 1;
-    m.currentTime = 0;
-    var p = m.play();
-    if(p){ p.catch(function(){ setTimeout(function(){ m.play(); }, 300); }); }
-  }
+  var m = new Audio('musica.mp3');
+  m.loop = true;
+  m.volume = 1;
+  m.muted = false;
+  m.play();
+  window.minhaMusica = m;
 }
 function sairSite(){
 alert('Entrada não autorizada');
