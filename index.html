@@ -136,7 +136,6 @@ function tocarMusica(){
 
 <script>
 function entrarSite()
-  alert('CLICOU!');
   localStorage.setItem('maior18','sim');
   document.getElementById('trava18').style.display='none';
   var m = new Audio('musica.mp3');
@@ -147,7 +146,8 @@ function entrarSite()
   window.minhaMusica = m;
 }
 function sairSite(){
-alert('Entrada não autorizada');
+  var t = document.getElementById('trava18');
+  t.innerHTML = '<div style="text-align:center; padding:40px;"><h1 style="color:#FF0000; font-size:40px; margin:0;">ENTRADA NÃO AUTORIZADA</h1><p style="color:#fff; font-size:20px; margin-top:20px;">Você precisa ser maior de 18 anos para entrar.</p></div>';
 }
   if(localStorage.getItem('maior18')=='sim'){
 document.getElementById('trava18').style.display='none';
