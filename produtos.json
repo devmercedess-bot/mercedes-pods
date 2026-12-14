@@ -1,4 +1,14 @@
 [
-  {"nome": "Pod Mercedes 12k", "preco": "89,90", "foto": "banner.jpg", "desc": "O mais vendido!"},
-  {"nome": "Pod Mercedes 20k", "preco": "109,90", "foto": "banner.jpg", "desc": "Mais puffs, mais sabor!"}
+  {
+    "nome": "Pod Mercedes 12k",
+    "preco": "89,90",
+    "foto": "banner.jpg",
+    "desc": "O mais vendido!"
+  },
+  {
+    "nome": "Pod Mercedes 20k",
+    "preco": "109,90",
+    "foto": "banner.jpg",
+    "desc": "Mais puffs, mais sabor!"
+  }
 ]
