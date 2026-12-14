@@ -28,7 +28,19 @@ footer a{color:#25D366;text-decoration:none}
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script></head>
 
   <body>
-
+<!-- BOTÃO COMPRAR PISCANDO -->
+<style>
+a[href*="wa.me"] button {
+  animation: piscarVerde 1.2s infinite !important;
+  box-shadow: 0 0 15px #25D366 !important;
+}
+@keyframes piscarVerde {
+  0% { transform: scale(1); box-shadow: 0 0 5px #25D366; }
+  50% { transform: scale(1.05); box-shadow: 0 0 25px #25D366, 0 0 35px #25D366; }
+  100% { transform: scale(1); box-shadow: 0 0 5px #25D366; }
+}
+</style>
+<!-- FIM BOTÃO PISCANDO -->
    <!-- MÚSICA CALMA RESPIRA -->
 <div style="position:fixed;bottom:20px;left:20px;z-index:9998;text-align:center">
 <button onclick="tocarMusica()" id="btnMusica300" style="background:#111;border:1px solid #a855f7;color:white;padding:10px 14px;border-radius:30px;font-size:15px;font-weight:bold;cursor:pointer;display:block;margin-bottom:5px">🎵 Calma Respira</button>
