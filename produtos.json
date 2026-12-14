@@ -10,5 +10,11 @@
     "preco": "109,90",
     "foto": "banner.jpg",
     "desc": "Mais puffs, mais sabor!"
+  },
+  {
+    "nome": "Novo Pod",
+    "preco": "89,90",
+    "foto": "",
+    "desc": ""
   }
 ]
